@@ -1,0 +1,95 @@
+---
+title: "Comprehensive Render Test"
+author: "Sean"
+date: "2026-04-18"
+output: html_document
+---
+
+# Tabsets {.tabset}
+
+### Plot
+```{r}
+plot(cars, pch = 19, col = "steelblue", main = "Speed vs Distance")
+```
+
+### Table
+```{r}
+knitr::kable(head(iris, 5), caption = "Iris dataset")
+```
+
+### Summary
+```{r}
+summary(cars)
+```
+
+## Quarto-style tabset
+
+::: panel-tabset
+## Code
+```{r}
+x <- 1:10
+mean(x)
+```
+
+## Output
+The mean of 1 through 10 is `r mean(1:10)`.
+:::
+
+## VFS Image Reference
+
+This tests referencing an image already in the working directory:
+
+```{r}
+# Create a PNG in the working directory
+png("test-vfs-plot.png", width = 400, height = 300)
+plot(1:10, (1:10)^2, type = "b", pch = 19, main = "VFS Image Test")
+dev.off()
+```
+
+Now reference it with include_graphics:
+
+```{r}
+knitr::include_graphics("test-vfs-plot.png")
+```
+
+And clean up:
+
+```{r}
+file.remove("test-vfs-plot.png")
+```
+
+## Callouts
+
+::: callout-note
+This is a **Quarto-style** callout note using `::: callout-note` syntax.
+:::
+
+::: tip
+This is an **Rmarkdown-style** tip using `::: tip` syntax.
+:::
+
+## Widget
+
+```{r}
+if (requireNamespace("leaflet", quietly = TRUE)) {
+  leaflet::leaflet() |>
+    leaflet::addTiles() |>
+    leaflet::setView(-122.4194, 37.7749, zoom = 12) |>
+    leaflet::addMarkers(-122.4194, 37.7749, popup = "San Francisco")
+}
+```
+
+## Math
+
+Inline: $E = mc^2$
+
+Display:
+
+$$
+\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
+$$
+
+## Conclusion
+
+If tabs switch, the VFS image renders, callouts are styled, the widget loads,
+and math displays — we're at full coverage for reprex use cases.

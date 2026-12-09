@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><hr>
+<h2 id="title%3A-%E2%80%9Cplot-render-test%E2%80%9Doutput%3A-html_document" tabindex="-1">title: “Plot Render Test”
+output: html_document</h2>
+<h1 id="svg-figure-inlining" tabindex="-1">SVG Figure Inlining</h1>
+<p>This test verifies that ggplot2 plots are rendered as SVG and inlined as data URLs.</p>
+<pre><code class="language-r">library(ggplot2)
+</code></pre>
+<pre><code>## Downloading webR package: gtable
+</code></pre>
+<pre><code>## Downloading webR package: isoband
+</code></pre>
+<pre><code>## Downloading webR package: S7
+</code></pre>
+<pre><code>## Downloading webR package: vctrs
+</code></pre>
+<pre><code>## Downloading webR package: withr
+</code></pre>
+<pre><code>## Downloading webR package: ggplot2
+</code></pre>
+<pre><code class="language-r">ggplot(mtcars, aes(wt, mpg)) +
+  geom_point(aes(color = factor(cyl))) +
+  labs(title = &quot;Motor Trend Cars&quot;, x = &quot;Weight (1000 lbs)&quot;, y = &quot;MPG&quot;) +
+  theme_minimal()
+</code></pre>
+<div class="figure">
+<img src="/tmp/RtmplEhfKi/figure-2a49cb9dfc/unnamed-chunk-1-1.svg" alt="plot of chunk unnamed-chunk-1" width="504" />
+<p class="caption">plot of chunk unnamed-chunk-1</p>
+</div>
+<p>The plot above should appear as an inlined SVG.</p>
+</body></html>

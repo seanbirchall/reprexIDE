@@ -1,0 +1,59 @@
+---
+title: "YAML Options Test"
+author: "Sean"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    code_folding: hide
+    number_sections: true
+    highlight: tango
+    df_print: kable
+---
+
+# Introduction
+
+This tests all 6 YAML options: TOC, code folding, section numbering,
+highlight theme, and df_print.
+
+## Data Analysis
+
+### Summary Statistics
+
+```{r}
+summary(mtcars[, 1:4])
+```
+
+### A Table
+
+With `df_print: kable`, data frames should render as HTML tables automatically:
+
+```{r}
+head(iris)
+```
+
+## Visualization
+
+### Scatter Plot
+
+```{r}
+plot(mtcars$wt, mtcars$mpg, pch = 19, col = "steelblue",
+     main = "Weight vs MPG", xlab = "Weight", ylab = "MPG")
+```
+
+### Histogram
+
+```{r}
+hist(mtcars$mpg, col = "lightblue", main = "MPG Distribution",
+     xlab = "Miles per Gallon")
+```
+
+## Conclusions
+
+- TOC should appear at the top with links to sections
+- Sections should be numbered (1, 1.1, 2, etc.)
+- Code blocks should be folded (click "Code" to expand)
+- Syntax highlighting should use the "tango" theme
+- The iris data frame should render as a styled HTML table
+- Inline R date: `r Sys.Date()`

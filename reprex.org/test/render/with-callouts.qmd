@@ -1,0 +1,32 @@
+---
+title: "Callout Test"
+format: html
+---
+
+# Quarto Callout Blocks
+
+This test verifies that markdown-it-container handles Quarto-style callout syntax.
+
+::: note
+This is a **note** callout. It should render inside a styled container.
+:::
+
+::: warning
+This is a **warning** callout. Pay attention!
+:::
+
+::: tip
+This is a **tip** callout. Helpful advice goes here.
+:::
+
+::: caution
+This is a **caution** callout. Be careful.
+:::
+
+::: important
+This is an **important** callout. Don't miss this.
+:::
+
+```{r}
+message("Callouts rendered successfully")
+```

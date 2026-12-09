@@ -1,0 +1,26 @@
+---
+title: "Math Render Test"
+output: html_document
+---
+
+# LaTeX Math via KaTeX
+
+## Inline math
+
+The quadratic formula is $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+
+## Display math
+
+$$
+\int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2}
+$$
+
+## Another display equation
+
+$$
+x = y^2
+$$
+
+```{r}
+cat("Math rendering complete\n")
+```

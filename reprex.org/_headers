@@ -1,0 +1,7 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-q168tsMMKraB20dQwrOOU9wTxsEudEBC6kELjW7mjz8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com https://avatars.githubusercontent.com; font-src 'self' data:; frame-src __CONSOLE_ORIGIN__ __VIEWER_ORIGIN__ __OUTPUT_ORIGIN__; connect-src 'self' https://repo.scrapeable.com https://cloudflareinsights.com; base-uri 'self'; form-action 'self'

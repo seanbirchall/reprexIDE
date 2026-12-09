@@ -1,0 +1,24 @@
+# =============================================================================
+# output.scrapeable.com headers
+#
+# READ-ONLY rendering sandbox for tool call output batches.
+# Does NOT run user code — only displays pre-computed results from reprex.org.
+#
+# Key decisions (DO NOT CHANGE without reading REPREX.md):
+# - NO Cross-Origin-Embedder-Policy: COEP blocks external CDN resources
+#   (leaflet tiles, plotly CDN, etc.) that don't send CORP headers. Only
+#   console.scrapeable.com needs COEP (for SharedArrayBuffer/WebR).
+# - Cross-Origin-Resource-Policy: cross-origin — required so reprex.org
+#   can frame this origin when reprex.org has COEP: require-corp.
+# - img-src includes https: — widgets load images from CDNs (leaflet tiles,
+#   plot.ly, etc.)
+# - connect-src is * — widgets make XHR/fetch to arbitrary CDNs for data.
+# - Permissions-Policy grants clipboard-write to self so the copy button
+#   works inside the iframe.
+# =============================================================================
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Cross-Origin-Resource-Policy: cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https: https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' data: https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src * https://cloudflareinsights.com; frame-ancestors __REPREX_ORIGIN__ __REPREX_WWW_ORIGIN__

@@ -1,0 +1,23 @@
+---
+title: "Basic Render Test"
+author: "reprex"
+output: html_document
+---
+
+# Hello from Rmd
+
+This is a basic test of the render pipeline.
+
+```{r}
+print("Hello, World!")
+x <- 1:10
+summary(x)
+```
+
+## A table
+
+```{r}
+data.frame(letter = LETTERS[1:5], number = 1:5)
+```
+
+That's it!
