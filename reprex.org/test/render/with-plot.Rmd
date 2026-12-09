@@ -1,0 +1,18 @@
+---
+title: "Plot Render Test"
+output: html_document
+---
+
+# SVG Figure Inlining
+
+This test verifies that ggplot2 plots are rendered as SVG and inlined as data URLs.
+
+```{r}
+library(ggplot2)
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point(aes(color = factor(cyl))) +
+  labs(title = "Motor Trend Cars", x = "Weight (1000 lbs)", y = "MPG") +
+  theme_minimal()
+```
+
+The plot above should appear as an inlined SVG.

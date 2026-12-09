@@ -1,0 +1,135 @@
+---
+title: "Iris Dataset Analysis"
+author: "R Analysis"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(tidyverse)
+library(gt)
+```
+
+## Overview
+
+The Iris dataset contains measurements of iris flowers from three different species: *Setosa*, *Versicolor*, and *Virginica*. This analysis explores the relationships between physical characteristics and species classification.
+
+### Dataset Summary
+
+```{r}
+iris %>%
+  group_by(Species) %>%
+  summarise(
+    Count = n(),
+    "Avg Sepal Length" = mean(Sepal.Length) %>% round(2),
+    "Avg Sepal Width" = mean(Sepal.Width) %>% round(2),
+    "Avg Petal Length" = mean(Petal.Length) %>% round(2),
+    "Avg Petal Width" = mean(Petal.Width) %>% round(2)
+  ) %>%
+  gt() %>%
+  tab_header(title = "Summary Statistics by Species")
+```
+
+## Distribution Analysis
+
+### Sepal Measurements
+
+Sepal length and width vary across species. Setosa flowers have the shortest petals and narrowest sepals, while virginica specimens tend to be larger.
+
+```{r fig.height=5, fig.width=10}
+iris %>%
+  ggplot(aes(x = Sepal.Length, y = Sepal.Width, color = Species, fill = Species)) +
+  geom_point(size = 3, alpha = 0.7) +
+  facet_wrap(~Species) +
+  theme_minimal() +
+  labs(
+    title = "Sepal Length vs Width by Species",
+    x = "Sepal Length (cm)",
+    y = "Sepal Width (cm)"
+  ) +
+  theme(legend.position = "bottom")
+```
+
+### Petal Measurements
+
+Petal dimensions show more dramatic differences between species, making them strong discriminators for classification.
+
+```{r fig.height=5, fig.width=10}
+iris %>%
+  ggplot(aes(x = Petal.Length, y = Petal.Width, color = Species, fill = Species)) +
+  geom_point(size = 3, alpha = 0.7) +
+  facet_wrap(~Species) +
+  theme_minimal() +
+  labs(
+    title = "Petal Length vs Width by Species",
+    x = "Petal Length (cm)",
+    y = "Petal Width (cm)"
+  ) +
+  theme(legend.position = "bottom")
+```
+
+## Multivariate Relationships
+
+```{r fig.height=6, fig.width=10}
+iris %>%
+  ggplot(aes(x = Sepal.Length, y = Petal.Length, color = Species, size = Petal.Width)) +
+  geom_point(alpha = 0.6) +
+  scale_size_continuous(range = c(2, 8)) +
+  theme_minimal() +
+  labs(
+    title = "Sepal Length vs Petal Length (sized by Petal Width)",
+    x = "Sepal Length (cm)",
+    y = "Petal Length (cm)",
+    size = "Petal Width (cm)"
+  ) +
+  theme(legend.position = "right")
+```
+
+## Correlation Analysis
+
+```{r}
+cor_matrix <- iris %>%
+  select(where(is.numeric)) %>%
+  cor() %>%
+  round(3)
+
+as.data.frame(cor_matrix) %>%
+  rownames_to_column("Variable") %>%
+  gt() %>%
+  tab_header(title = "Correlation Matrix of Measurements") %>%
+  fmt_number(columns = -Variable, decimals = 3)
+```
+
+**Key Findings:**
+- **Petal Length & Petal Width**: Strong positive correlation (0.962)
+- **Sepal Length & Petal Length**: Strong positive correlation (0.872)
+- **Sepal Length & Sepal Width**: Weak negative correlation (-0.118)
+
+## Feature Distribution
+
+```{r fig.height=8, fig.width=12}
+iris %>%
+  pivot_longer(cols = -Species, names_to = "Measurement", values_to = "Value") %>%
+  ggplot(aes(x = Value, fill = Species)) +
+  geom_density(alpha = 0.6) +
+  facet_wrap(~Measurement, scales = "free") +
+  theme_minimal() +
+  labs(
+    title = "Distribution of Measurements by Species",
+    x = "Value (cm)",
+    y = "Density"
+  ) +
+  theme(legend.position = "bottom")
+```
+
+## Conclusions
+
+1. **Species Separability**: Well-separated in feature space, particularly petal dimensions
+2. **Setosa Distinctness**: Easily distinguishable by significantly smaller petals
+3. **Versicolor vs Virginica**: More overlap, but virginica generally larger
+4. **Feature Importance**: Petal length and width are the most discriminative features
+
+---
+
+*Analysis generated using R and the tidyverse ecosystem*

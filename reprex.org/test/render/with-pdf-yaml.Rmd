@@ -1,0 +1,16 @@
+---
+title: "PDF YAML Warning Test"
+output: pdf_document
+---
+
+# PDF Output Requested
+
+This document specifies `output: pdf_document` in its YAML front matter.
+
+The render shim should:
+1. Log a warning to stderr about unsupported format
+2. Still produce HTML output (graceful degradation)
+
+```{r}
+print("This should render as HTML despite the PDF YAML")
+```

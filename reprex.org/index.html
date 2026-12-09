@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Core -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reprex — Browser-Based IDE</title>
+    <meta name="description" content="Write and run R code instantly in your browser. No install needed." />
+    <link rel="canonical" href="https://reprex.org" />
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Reprex — Browser-Based R IDE" />
+    <meta property="og:description" content="Write and run R code instantly in your browser. No install needed." />
+    <meta property="og:url" content="https://reprex.org" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://reprex.org/img/logo.svg" />
+
+    <!-- Twitter/X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Reprex — Browser-Based R IDE" />
+    <meta name="twitter:description" content="Write and run R code instantly in your browser. No install needed." />
+    <meta name="twitter:image" content="https://reprex.org/img/logo.svg" />
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="lib/css/font-awesome.css">
+    <link rel="stylesheet" type="text/css" href="lib/css/w2ui.css">
+</head>
+<body>
+
+<div id="app"></div>
+
+<script type="importmap">
+  {
+    "imports": {
+      "apache-arrow": "./lib/js/apache-arrow.bundle.js",
+      "@tiptap/core": "./lib/js/tiptap-core.js",
+      "@tiptap/starter-kit": "./lib/js/tiptap-starter-kit.js",
+      "@tiptap/suggestion": "./lib/js/tiptap-suggestion.js",
+      "@tiptap/extension-mention": "./lib/js/tiptap-extension-mention.js",
+      "@tiptap/extension-placeholder": "./lib/js/tiptap-extension-placeholder.js",
+      "prosemirror-state": "./lib/js/prosemirror-state.js",
+      "tippy.js": "./lib/js/tippy-js.bundle.js"
+    }
+  }
+</script>
+
+<script type="module" src="app.js"></script>
+<script src="lib/js/purify.min.js"></script>
+<script src="lib/js/marked.min.js"></script>
+<script src="lib/js/mvdan-sh.js"></script>
+<script src="lib/js/ace-1.43.3.js"></script>
+<script src="lib/js/ext-language-tools.js"></script>
+
+</body>
+</html>

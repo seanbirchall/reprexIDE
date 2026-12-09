@@ -1,0 +1,7 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://repo.scrapeable.com https://repo.r-wasm.org ws://127.0.0.1:* wss://127.0.0.1:* blob:; worker-src 'self' blob:; img-src 'self' data: blob:; font-src 'self' data:; frame-ancestors __REPREX_ORIGIN__ __REPREX_WWW_ORIGIN__ __PUBLISH_ORIGIN__ __PUBLISH_WWW_ORIGIN__

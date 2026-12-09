@@ -1,0 +1,303 @@
+/* ============================================================================
+   TIPTAP EDITOR STYLES
+   ============================================================================ */
+
+/* TipTap container */
+.tiptap-container { 
+    display: flex; 
+    flex-direction: column; 
+    background: #fff;
+}
+
+.tiptap-container .editor {
+    flex: 1;
+    padding: 10px 12px;
+    outline: none;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-y: auto;
+}
+
+.tiptap-container .editor p { 
+    margin: 0; 
+}
+
+.tiptap-container .editor p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    color: #aaa;
+    pointer-events: none;
+    float: left;
+    height: 0;
+}
+
+/* ============================================================================
+   MENTION CHIPS (inline in editor)
+   ============================================================================ */
+
+.mention {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f0f4f8;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: 500;
+    vertical-align: baseline;
+}
+
+.mention.package { border-left: 3px solid #28a745; }
+
+/* ============================================================================
+   SLASH COMMAND CHIPS (inline in editor)
+   ============================================================================ */
+
+.slash-command {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff3e0;
+    border: 1px solid #ffcc80;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+    vertical-align: baseline;
+}
+
+.slash-command.function { border-left: 3px solid #e65100; }
+.slash-command.output { border-left: 3px solid #2196f3; }
+
+/* ============================================================================
+   DROPDOWN MENUS (shared styles)
+   ============================================================================ */
+
+.mention-dropdown, 
+.slash-dropdown {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    min-width: 250px;
+    max-height: 300px;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Breadcrumb navigation */
+.dropdown-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.bc-back {
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 10px;
+}
+
+.bc-back:hover { 
+    background: #e9ecef; 
+    color: #333;
+}
+
+.bc-path { 
+    display: flex; 
+    align-items: center; 
+    gap: 4px; 
+}
+
+.bc-segment { 
+    color: #333; 
+    font-weight: 500; 
+}
+
+.bc-separator { 
+    color: #aaa; 
+}
+
+.bc-icon { 
+    font-size: 10px; 
+}
+
+/* Scrollable items area */
+.dropdown-items { 
+    flex: 1; 
+    overflow-y: auto; 
+}
+
+/* Section headers */
+.dropdown-section {
+    padding: 6px 12px;
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #999;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* Individual items */
+.dropdown-item, 
+.slash-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.dropdown-item:last-child,
+.slash-item:last-child { 
+    border-bottom: none; 
+}
+
+.dropdown-item:hover, 
+.dropdown-item.active,
+.slash-item:hover, 
+.slash-item.active { 
+    background: #f0f4ff; 
+}
+
+/* Item icons */
+.item-icon { 
+    width: 18px; 
+    text-align: center; 
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.item-icon.database { color: #28a745; }
+.item-icon.table { color: #007bff; }
+.item-icon.field { color: #6f42c1; }
+.item-icon.function { color: #e65100; }
+.item-icon.output { color: #2196f3; }
+
+/* Item labels */
+.item-label { 
+    flex: 1; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    white-space: nowrap;
+    color: #333;
+}
+
+/* Item description (for databases) */
+.item-desc {
+    font-size: 11px;
+    color: #888;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 150px;
+}
+
+/* Item badges (data types) */
+.item-badge { 
+    font-size: 9px; 
+    padding: 2px 6px; 
+    border-radius: 3px; 
+    background: #e9ecef; 
+    color: #666;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+/* Drill-down arrow */
+.item-arrow { 
+    color: #ccc; 
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+.dropdown-item:hover .item-arrow { 
+    color: #666; 
+}
+
+/* Empty state */
+.dropdown-empty { 
+    padding: 20px; 
+    text-align: center; 
+    color: #999; 
+}
+
+/* Footer with keyboard hints */
+.dropdown-footer {
+    padding: 8px 12px;
+    font-size: 10px;
+    color: #999;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.dropdown-footer kbd {
+    background: #e9ecef;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 9px;
+}
+
+/* ============================================================================
+   CHAT MESSAGE STYLES
+   ============================================================================ */
+
+.chat-message {
+    animation: messageIn 0.2s ease;
+}
+
+@keyframes messageIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(8px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Streaming cursor */
+@keyframes blink { 
+    0%, 50% { opacity: 1; } 
+    51%, 100% { opacity: 0; } 
+}
+
+.chat-message.streaming .message-content { 
+    min-height: 24px; 
+}
+
+.streaming-cursor { 
+    display: inline-block; 
+    width: 8px; 
+    height: 16px; 
+    background: #666; 
+    animation: blink 1s infinite; 
+    margin-left: 2px;
+    vertical-align: text-bottom;
+}

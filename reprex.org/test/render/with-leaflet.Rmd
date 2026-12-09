@@ -1,0 +1,19 @@
+---
+title: "Leaflet Widget Test"
+output: html_document
+---
+
+# HTML Widget Dep Inlining
+
+This test verifies that htmlwidget dependencies (JS/CSS) are read from VFS
+and embedded inline in the output document.
+
+```{r}
+library(leaflet)
+leaflet() |>
+  addTiles() |>
+  setView(lng = -73.9857, lat = 40.7484, zoom = 13) |>
+  addMarkers(lng = -73.9857, lat = 40.7484, popup = "Empire State Building")
+```
+
+The map above should render with all JS/CSS inlined.
